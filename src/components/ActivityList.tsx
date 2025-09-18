@@ -1,20 +1,12 @@
-import { Dispatch, useMemo } from "react";
-import { categories } from "../data/categories";
-import { Activity } from "../types";
+import { useMemo } from "react";
 import { PencilSquareIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import { ActivityActions } from "../reducers/activity-reducer";
+import { UseActivity } from "../hooks/useActivity";
 
-type ActivityListProps = {
-  activities: Activity[];
-  dispatch: Dispatch<ActivityActions>;
-};
+const ActivityList = () => {
 
-const ActivityList = ({ activities, dispatch }: ActivityListProps) => {
-  const categoryName = useMemo(
-    () => (category: Activity["category"]) =>
-      categories.map((cat) => (cat.id === category ? cat.name : "")),
-    [activities]
-  );
+  const { state, dispatch, categoryName } = UseActivity();
+
+  const { activities } = state;
 
   const isEmtyActivities = useMemo(() => activities.length === 0, [activities]);
 
